@@ -51,6 +51,21 @@ OPENWEATHER_API_KEY=xxxxxxxx
 
 必要に応じて、将来的に地域設定や通知先を追加できるように拡張します。
 
+## GitHub Actions の設定
+
+GitHub Actions で毎日自動実行する場合は、リポジトリの `Settings` → `Secrets and variables` → `Actions` → `New repository secret` から以下を登録します。
+
+```text
+LINE_CHANNEL_ACCESS_TOKEN
+LINE_CHANNEL_SECRET
+LINE_USER_ID
+OPENWEATHER_API_KEY
+```
+
+登録後、`Actions` タブから `Daily Weather Alert` を選び、`Run workflow` を押すと手動で送信テストできます。
+
+スケジュール実行は `0 22 * * *` なので、日本時間では毎日 7:00 頃に実行されます。
+
 ## 実装方針
 
 1. 天気情報取得処理を関数化する
